@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Elevator
   elevatorManager: {fileID: 0}
-  speed: 1
+  timeToReach: 2
   maxWaitTime: 1
 --- !u!1 &1873827422133072693
 GameObject:

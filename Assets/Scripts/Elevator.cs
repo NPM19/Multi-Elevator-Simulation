@@ -28,7 +28,7 @@ public class Elevator : MonoBehaviour
     }
 
     [SerializeField] private ElevatorManager elevatorManager;
-    [SerializeField, Range(.01f, 10f)] private float speed = 1f;
+    [SerializeField, Range(.01f, 10f)] private float timeToReach = 1f;
     [SerializeField, Range(1f, 3f)] private float maxWaitTime = 1f;
 
     private float waitTime = 0;
@@ -132,7 +132,8 @@ public class Elevator : MonoBehaviour
         {
             SetTargetFloor();
         }
-        transform.position = Vector2.SmoothDamp(transform.position, targetPosition, ref moveVelocity, speed);
+
+        transform.position = Vector2.SmoothDamp(transform.position, targetPosition, ref moveVelocity, timeToReach);
 
         TrackTravel();
     }

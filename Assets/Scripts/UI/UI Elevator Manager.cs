@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UIElevatorManager : MonoBehaviour
 {
-    public event EventHandler<ElevatorData> OnElevatorCalledEvent;
+    public event EventHandler<ElevatorData> OnElevatorCalledEvent;   
     [SerializeField] private UIElevatorButtonEvents uIElevatorButtonEvents;
-    [SerializeField] private List<Button> elevatorButtons;
 
     private void Awake()
     {
@@ -22,5 +22,4 @@ public class UIElevatorManager : MonoBehaviour
     {
         OnElevatorCalledEvent?.Invoke(this, new ElevatorData(_number));
     }
-
 }

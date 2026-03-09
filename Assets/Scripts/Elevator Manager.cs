@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -49,14 +50,6 @@ public class ElevatorManager : MonoBehaviour
             Debug.Log($"Elevator {floorNumberRequeusts[l_targetFloorNumber]} already assigned to Floor -> {l_targetFloorNumber}");
         }
     }
-    private void OnDestinationReached(ELEVATOR_STATES _elevator_state, int _floorNumber)
-    {
-        if (floorNumberRequeusts.ContainsKey(_floorNumber))
-        {
-            Debug.Log($"{floorNumberRequeusts[_floorNumber]} has served Floor {_floorNumber}");
-            floorNumberRequeusts.Remove(_floorNumber);
-        }
-    }
     private int ChooseBestElevator(int _toTargetFloorNumber)
     {
         int l_minCostToTravel = int.MaxValue;
@@ -104,5 +97,12 @@ public class ElevatorManager : MonoBehaviour
 
         return l_chosenElevatorNumber;
     }
-
+    private void OnDestinationReached(ELEVATOR_STATES _elevator_state, int _floorNumber)
+    {
+        if (floorNumberRequeusts.ContainsKey(_floorNumber))
+        {
+            Debug.Log($"Elevator {floorNumberRequeusts[_floorNumber]} has served Floor {_floorNumber}");
+            floorNumberRequeusts.Remove(_floorNumber);
+        }
+    }
 }
